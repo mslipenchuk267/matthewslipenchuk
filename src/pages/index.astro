@@ -1,0 +1,310 @@
+---
+import { Picture } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import profileImg from "../assets/profile_film.jpeg";
+
+const links = [
+  { label: "Email", href: "mailto:mslipenchuk267@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/matthew-slipenchuk/" },
+  { label: "GitHub", href: "https://github.com/mslipenchuk267" },
+  { label: "Resume", href: "/Matthew Slipenchuk Resume 2026.pdf" },
+];
+
+// Skills timeline: each entry has one or more groups of tools; named groups render as
+// split cards side by side.
+const toolkit: { title: string; groups: [string, string[]][] }[] = [
+  { title: "Languages", groups: [["", ["Python", "C++ 11/17", "TypeScript", "JavaScript", "Golang", "C", "R", "Matlab", "Ruby", "Bash"]]] },
+  { title: "Frameworks", groups: [["", ["FastAPI", "Django", "Flask", "React", "Next.js", "React Native", "Vue", "Qt", "Ruby on Rails"]]] },
+  { title: "Agentic Engineering", groups: [["", ["Claude Code", "Codex", "Amp Code"]]] },
+  { title: "Databases", groups: [["", ["PostgreSQL", "SQLite", "Redis", "DuckDB", "PySpark", "Databricks"]]] },
+  { title: "Infrastructure", groups: [["", ["Docker", "Docker Compose", "Kubernetes", "KinD", "Knative", "Kourier", "Terraform"]]] },
+  { title: "DevOps", groups: [["", ["GitHub Actions", "Bitbucket Pipelines", "OpenTelemetry", "Prometheus", "Grafana", "Loki", "Tempo"]]] },
+  {
+    title: "Cloud Services",
+    groups: [
+      ["AWS", ["S3", "EC2", "ECS", "EKS", "ELB", "Amplify", "CloudFront", "Route 53", "Certificate Manager"]],
+      ["Azure", ["AKS", "ACR", "App Service", "Virtual Machine", "IoT Hub", "ADLSv2"]],
+      ["GCP", ["BigQuery", "Dataform", "Looker", "Firebase"]],
+    ],
+  },
+  { title: "IoT", groups: [["", ["MQTT", "PlatformIO", "Arduino", "Raspberry Pi"]]] },
+];
+
+// Subtle provider dot for each Cloud Services card, in the lattice palette.
+const groupAccent: Record<string, string> = {
+  AWS: "bg-[#f0b54a]",
+  Azure: "bg-[#6fa8dc]",
+  GCP: "bg-[#5fa89c]",
+};
+
+const facts: [string, string][] = [
+  ["Based in", "Philadelphia, PA"],
+  ["Speaks", "English, Russian"],
+  ["Off hours", "Poetry, guitar, painting, film photography, movies"],
+];
+
+const label = "font-mono text-xs uppercase tracking-wider text-muted";
+const card = "glass rounded-2xl p-6 sm:p-8";
+const inlineLink = "underline decoration-mint decoration-2 underline-offset-4 hover:decoration-foreground";
+
+function external(href: string) {
+  return href.startsWith("http") || href.endsWith(".pdf")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
+}
+
+const year = new Date().getFullYear();
+---
+
+<Layout
+  title="Matthew Slipenchuk"
+  description="Matthew Slipenchuk: software engineer building systems for regulated industries, AgTech, and compliance infrastructure."
+>
+  <div class="min-h-screen font-sans antialiased">
+    <canvas id="lattice-canvas" aria-hidden="true" class="lattice-layer fixed inset-0 z-0"></canvas>
+
+    {/* Content (z-10) sits above the fixed lattice canvas (z-0). */}
+    <header class="relative text-foreground">
+      <div class="relative z-10 mx-auto max-w-6xl border-x border-dashed border-line px-6 pb-24 pt-20 sm:px-10 md:pt-32">
+        <p class={label}>
+          Software Engineer · Philadelphia
+        </p>
+        <div class="mt-8 flex flex-col-reverse gap-12 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <h1 class="border-l border-foreground/30 pl-6 text-5xl font-light leading-[1.05] tracking-tight sm:text-7xl">
+              Matthew
+              <br />
+              Slipenchuk
+            </h1>
+            <p class="mt-8 text-xl leading-relaxed sm:text-2xl">
+              Software for regulated industries.{" "}
+              <span class="text-muted">
+                Seven years across medical device and clinical data systems;
+                now in AgTech at Compass Regulatory and building compliance
+                infrastructure at Vadum.
+              </span>
+            </p>
+            <nav class="mt-10 flex flex-wrap items-center gap-3">
+              {links.map(({ label: linkLabel, href }, i) => (
+                <a
+                  href={href}
+                  {...external(href)}
+                  class={
+                    i === 0
+                      ? "glass aero-btn aero-btn-primary group inline-flex items-center gap-1.5 px-5 py-2 text-sm font-medium"
+                      : "glass aero-btn group inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium"
+                  }
+                >
+                  <span class="relative z-10">{linkLabel}</span>
+                  {i === 0 ? (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="relative z-10 h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                    >
+                      <path d="M3.5 8h9" />
+                      <path d="M9 4.5 12.5 8 9 11.5" />
+                    </svg>
+                  ) : (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="relative z-10 h-3.5 w-3.5 shrink-0 text-muted transition duration-150 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-foreground"
+                    >
+                      <path d="M4.75 11.25 11.25 4.75" />
+                      <path d="M6 4.75h5.25V10" />
+                    </svg>
+                  )}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div class="w-48 shrink-0 overflow-hidden rounded-lg border border-line shadow-xl sm:w-64">
+            <Picture
+              src={profileImg}
+              alt="Matthew Slipenchuk"
+              widths={[256, 512]}
+              sizes="(min-width: 640px) 256px, 192px"
+              formats={["webp"]}
+              quality={78}
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="aspect-[4/5] h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 text-foreground">
+      <div class="mx-auto grid max-w-6xl gap-12 border-x border-dashed border-line px-6 py-20 sm:px-10 md:grid-cols-2 md:gap-10">
+        {/* Left: story cards */}
+        <div class="space-y-6">
+          <section class={card}>
+            <h2 class="text-3xl font-light tracking-tight">About Me</h2>
+            <div class="mt-4 space-y-4 leading-relaxed">
+              <p>
+                Most of my career has been in high-stakes software: real-time
+                Linux and C++ services for Class III medical devices,
+                billion-row clinical data platforms, and 510(k)/IDE software
+                submissions.{" "}
+                <span class="text-muted">
+                  My work spans the full stack, from embedded telemetry
+                  and Qt interfaces to Databricks lakehouses, APIs, and ML
+                  models.
+                </span>
+              </p>
+              <p class="text-muted">
+                I&apos;ve led teams from early prototyping through benchtop
+                characterization and wet-lab validation, and I&apos;m
+                comfortable stepping into a live product mid-stream to replace
+                core systems without slipping a release. Lately I&apos;ve
+                focused on bringing agentic workflows into strict development
+                lifecycles to keep schemas, specs, and tests in sync.
+              </p>
+            </div>
+            <dl class="mt-6 grid gap-5 border-t border-line pt-6 sm:grid-cols-3">
+              {facts.map(([term, value]) => (
+                <div>
+                  <dt class={label}>{term}</dt>
+                  <dd class="mt-1.5 text-sm">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class={card}>
+            <h2 class="text-3xl font-light tracking-tight">What I&apos;m Working On</h2>
+            <div class="mt-6 space-y-6">
+              <div>
+                <p class={label}>AgTech</p>
+                <h3 class="mt-2 text-xl font-light">Compass Regulatory</h3>
+                <p class="mt-2 leading-relaxed text-muted">
+                  Engineering software in AgTech, bringing my background in
+                  design controls and regulated development lifecycles into a
+                  new domain.
+                </p>
+              </div>
+              <div class="border-t border-line pt-6">
+                <p class={label}>Company</p>
+                <h3 class="mt-2 text-xl font-light">
+                  <a href="https://vadum.io" {...external("https://vadum.io")} class={inlineLink}>
+                    Vadum
+                  </a>
+                </h3>
+                <p class="mt-2 leading-relaxed text-muted">
+                  Compliance infrastructure for attestation and provenance as
+                  AI changes how software teams build and verify work.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <a
+            href="https://www.nature.com/articles/s41390-024-03287-0"
+            {...external("https://www.nature.com")}
+            class={`${card} group block transition hover:border-foreground/20`}
+          >
+            <h2 class="text-3xl font-light tracking-tight">Publications</h2>
+            <p class={`${label} mt-5`}>Nature, Pediatric Research · 2024</p>
+            <p class="mt-2 text-lg font-light leading-snug group-hover:underline group-hover:decoration-mint group-hover:underline-offset-4">
+              Assessment of Extremely Premature Lambs Supported by the
+              Extrauterine Environment for Neonatal Development (EXTEND)
+            </p>
+          </a>
+
+          <a
+            href="https://patents.justia.com/patent/20250360251"
+            {...external("https://patents.justia.com")}
+            class={`${card} group block transition hover:border-foreground/20`}
+          >
+            <h2 class="text-3xl font-light tracking-tight">Patents</h2>
+            <p class={`${label} mt-5`}>Pub. No. 20250360251 · Nov 27, 2025</p>
+            <p class="mt-2 text-lg font-light leading-snug group-hover:underline group-hover:decoration-mint group-hover:underline-offset-4">
+              Method and Device for Measuring Oxygen Saturation
+            </p>
+          </a>
+        </div>
+
+        {/* Right: skills timeline */}
+        <ol class="relative space-y-10 border-l border-line pl-8">
+          {toolkit.map(({ title, groups }) => (
+            <li>
+              <h3 class="text-xl font-light">{title}</h3>
+              {groups.length > 1 ? (
+                <div class="mt-3 grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
+                  {groups.map(([name, items]) => {
+                    const dotColor = groupAccent[name];
+                    return (
+                      <div class="glass rounded-2xl p-4">
+                        <div class="mb-2.5 flex items-center gap-2 border-b border-foreground/10 pb-2">
+                          {dotColor && (
+                            <span
+                              aria-hidden="true"
+                              class={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`}
+                            />
+                          )}
+                          <p class="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+                            {name}
+                          </p>
+                        </div>
+                        <ul class="divide-y divide-foreground/[0.07] dark:divide-white/[0.06]">
+                          {items.map((item) => (
+                            <li class="py-1.5 text-[13px] leading-snug text-foreground/85 first:pt-0 last:pb-0">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {groups[0][1].map((item) => (
+                    <li class="glass glass-pill whitespace-nowrap rounded-full px-3 py-1 text-[13px] text-foreground/90">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
+
+    <footer class="relative z-10 text-muted">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-x border-t border-dashed border-line px-6 py-8 font-mono text-xs sm:px-10">
+        <span>© {year} Matthew Slipenchuk</span>
+        <span class="flex gap-5">
+          {links.map(({ label: linkLabel, href }) => (
+            <a href={href} {...external(href)} class="hover:text-foreground">
+              {linkLabel}
+            </a>
+          ))}
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    import { mountTriangleNetwork } from "../lib/triangle-network";
+
+    const canvas = document.getElementById("lattice-canvas");
+    if (canvas instanceof HTMLCanvasElement) {
+      requestAnimationFrame(() => mountTriangleNetwork(canvas));
+    }
+  </script>
+</Layout>

@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.76%;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}
+
+:root {
+  --surface: #eef0ea;
+  --card: #f6f7f3;
+  --foreground: #0b0d0b;
+  --muted: #5c635c;
+  --line: #d6dacf;
+  --mint: #add8b8;
+  --mint-ink: #1f3234;
+  --font-geist-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #101210;
+    --card: #151815;
+    --foreground: #e8ebe5;
+    --muted: #8e968e;
+    --line: #252925;
+  }
+}
+
+/* Liquid Glass: CSS owns the translucent card body, crisp uniform hairline
+   border, and elevation shadows so every card and pill stays physically locked
+   to DOM scrolling and macOS rubber-band overscroll at zero frame lag. The
+   WebGL2 canvas underneath renders only the lattice and bevel refraction. */
+@layer components {
+  .glass {
+    position: relative;
+    background: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.62);
+    box-shadow:
+      0 2px 6px -1px rgb(16 28 20 / 0.06),
+      0 12px 28px -8px rgb(16 28 20 / 0.14),
+      0 24px 48px -16px rgb(16 28 20 / 0.08);
+
+    @media (prefers-color-scheme: dark) {
+      background: rgb(255 255 255 / 0.025);
+      border-color: rgb(235 245 240 / 0.16);
+      box-shadow:
+        0 2px 6px -1px rgb(0 0 0 / 0.36),
+        0 14px 32px -8px rgb(0 0 0 / 0.56),
+        0 26px 52px -16px rgb(0 0 0 / 0.42);
+    }
+  }
+
+  /* Compact glass capsule for skill bubbles and hero action pills: lighter
+     elevation shadow and delicate top edge sheen so dense rows stay crisp. */
+  .glass-pill {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.44), rgb(255 255 255 / 0.18));
+    border-color: rgb(255 255 255 / 0.78);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.85),
+      0 1px 2px rgb(16 28 20 / 0.05),
+      0 4px 10px -3px rgb(16 28 20 / 0.09);
+
+    @media (prefers-color-scheme: dark) {
+      background: linear-gradient(180deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.02));
+      border-color: rgb(235 245 240 / 0.14);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.09),
+        0 1px 2px rgb(0 0 0 / 0.32),
+        0 4px 12px -4px rgb(0 0 0 / 0.44);
+    }
+  }
+
+  /* Hero interactive liquid-glass buttons: rounded-xl corners scaled to the
+     rounded-2xl cards, sharing .glass WebGL2 bevel refraction and frosted
+     hairline rim with a soft edge-matched Aero top sheen. */
+  .aero-btn {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.72);
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.40) 0%,
+      rgb(255 255 255 / 0.16) 55%,
+      rgb(255 255 255 / 0.24) 100%
+    );
+    color: var(--foreground);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.85),
+      0 1px 3px rgb(16 28 20 / 0.06),
+      0 6px 16px -6px rgb(16 28 20 / 0.12);
+    transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 1px 1px auto 1px;
+      height: 46%;
+      border-radius: 0.6875rem 0.6875rem 0.25rem 0.25rem;
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.42) 0%,
+        rgb(255 255 255 / 0.04) 100%
+      );
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: rgb(255 255 255 / 0.90);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.95),
+        0 2px 6px rgb(16 28 20 / 0.08),
+        0 10px 22px -6px rgb(16 28 20 / 0.16);
+    }
+
+    &:active {
+      filter: brightness(0.97);
+      box-shadow:
+        inset 0 1px 3px rgb(16 28 20 / 0.10),
+        0 1px 2px rgb(16 28 20 / 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      border-color: rgb(235 245 240 / 0.16);
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.075) 0%,
+        rgb(255 255 255 / 0.025) 55%,
+        rgb(255 255 255 / 0.045) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.14),
+        0 2px 5px -1px rgb(0 0 0 / 0.36),
+        0 8px 18px -6px rgb(0 0 0 / 0.50);
+
+      &::before {
+        background: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 0.14) 0%,
+          rgb(255 255 255 / 0.01) 100%
+        );
+      }
+
+      &:hover {
+        border-color: rgb(235 245 240 / 0.28);
+        filter: brightness(1.12);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.22),
+          0 3px 8px -1px rgb(0 0 0 / 0.42),
+          0 12px 24px -6px rgb(0 0 0 / 0.58);
+      }
+    }
+  }
+
+  .aero-btn-primary {
+    border-color: rgb(56 120 82 / 0.34);
+    background: linear-gradient(
+      180deg,
+      rgb(173 216 184 / 0.50) 0%,
+      rgb(154 206 168 / 0.30) 55%,
+      rgb(173 216 184 / 0.38) 100%
+    );
+    color: var(--mint-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.78),
+      0 1px 3px rgb(16 28 20 / 0.07),
+      0 6px 16px -6px rgb(16 28 20 / 0.13);
+
+    &::before {
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.46) 0%,
+        rgb(255 255 255 / 0.04) 100%
+      );
+    }
+
+    &:hover {
+      border-color: rgb(42 104 68 / 0.48);
+      filter: brightness(1.04) saturate(1.05);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.88),
+        0 2px 6px rgb(16 28 20 / 0.09),
+        0 10px 22px -6px rgb(16 28 20 / 0.17);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      border-color: rgb(186 232 198 / 0.24);
+      background: linear-gradient(
+        180deg,
+        rgb(173 216 184 / 0.20) 0%,
+        rgb(138 192 152 / 0.10) 55%,
+        rgb(162 210 174 / 0.15) 100%
+      );
+      color: #d8f0de;
+      box-shadow:
+        inset 0 1px 0 rgb(232 252 238 / 0.22),
+        0 2px 5px -1px rgb(0 0 0 / 0.38),
+        0 8px 18px -6px rgb(0 0 0 / 0.52);
+
+      &::before {
+        background: linear-gradient(
+          180deg,
+          rgb(236 255 242 / 0.18) 0%,
+          rgb(210 255 224 / 0.01) 100%
+        );
+      }
+
+      &:hover {
+        border-color: rgb(196 238 208 / 0.38);
+        filter: brightness(1.12);
+        box-shadow:
+          inset 0 1px 0 rgb(240 255 244 / 0.32),
+          0 3px 8px -1px rgb(0 0 0 / 0.44),
+          0 12px 24px -6px rgb(0 0 0 / 0.60);
+      }
+    }
+  }
+}
+
+a.glass:not(.aero-btn) {
+  transition: box-shadow 180ms ease, filter 180ms ease;
+}
+
+a.glass:not(.aero-btn):hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 4px 10px -2px rgb(16 28 20 / 0.09),
+    0 16px 34px -8px rgb(16 28 20 / 0.17),
+    0 28px 56px -16px rgb(16 28 20 / 0.11);
+
+  @media (prefers-color-scheme: dark) {
+    box-shadow:
+      0 4px 10px -2px rgb(0 0 0 / 0.42),
+      0 18px 38px -8px rgb(0 0 0 / 0.64),
+      0 30px 60px -16px rgb(0 0 0 / 0.48);
+  }
+}
+
+/* One background for the whole page, light or dark with the system theme;
+   the lattice canvas is fixed behind the content. */
+html {
+  background-color: var(--surface);
+}
+
+body {
+  color: var(--foreground);
+}
+
+.lattice-layer {
+  pointer-events: none;
+  user-select: none;
+}
