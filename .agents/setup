@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_start=$SECONDS
+
+step() {
+  local label="$1"
+  shift
+  local start=$SECONDS
+  echo "[setup] $label..."
+  "$@"
+  echo "[setup] $label done ($((SECONDS - start))s)"
+}
+
+verify_toolchain() {
+  command -v node >/dev/null 2>&1 || { echo "[setup] error: node not found on PATH" >&2; exit 1; }
+  command -v npm >/dev/null 2>&1 || { echo "[setup] error: npm not found on PATH" >&2; exit 1; }
+  echo "[setup] node $(node -v), npm $(npm -v)"
+}
+
+install_deps() {
+  local lock_stamp stamp_file
+  lock_stamp="$(sha256sum package-lock.json | awk '{print $1}')-$(node -v)"
+  stamp_file="node_modules/.orb-setup-stamp"
+
+  if [[ -f "$stamp_file" && "$(cat "$stamp_file")" == "$lock_stamp" && -x node_modules/.bin/astro && -x node_modules/.bin/wrangler ]]; then
+    echo "[setup] node_modules matches package-lock.json and $(node -v); skipping npm ci"
+    return
+  fi
+
+  npm ci --prefer-offline --no-audit --no-fund
+  printf '%s\n' "$lock_stamp" > "$stamp_file"
+}
+
+warm_astro() {
+  # Generates .astro/types.d.ts, dist/, and populates Astro's Sharp image cache
+  # in node_modules/.astro/assets so subsequent builds finish in ~1s.
+  npm run build
+}
+
+step "Checking Node.js toolchain" verify_toolchain
+step "Installing npm dependencies" install_deps
+step "Warming Astro types and build cache" warm_astro
+
+echo "[setup] Complete in $((SECONDS - script_start))s"

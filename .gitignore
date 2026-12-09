@@ -26,3 +26,6 @@ yarn-error.log*
 # wrangler files
 .wrangler
 .dev.vars*
+
+# amp generated portal manifests
+.amp/portals/

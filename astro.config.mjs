@@ -46,7 +46,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss(), bundleDevCanvas()],
     server: {
-      allowedHosts: [".onamp.dev"],
+      allowedHosts: process.env.AMP_ORB ? true : undefined,
     },
   },
 });
